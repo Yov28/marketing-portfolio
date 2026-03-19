@@ -20,11 +20,6 @@ CASE_STUDIES = [
         ),
         "pdf_filename": "newsletter.pdf",   # file inside static/pdfs/
         "tags": ["Newsletter", "Email Marketing", "17th November 2023"],
-        "stats": [
-            {"number": "12k+", "label": "Subscribers"},
-            {"number": "38%",  "label": "Open Rate"},
-            {"number": "9.2%", "label": "CTR"},
-        ],
     },
     {
         "slug": "Welcome to the University of Exeter: A Guide to Studying in Cornwall",
@@ -40,11 +35,6 @@ CASE_STUDIES = [
         ),
         "pdf_filename": "guide.pdf",
         "tags": ["Guide", "Content Marketing", "July 2023"],
-        "stats": [
-            {"number": "24",   "label": "Pages"},
-            {"number": "850+", "label": "Downloads"},
-            {"number": "4.8★", "label": "Reader Rating"},
-        ],
     },
     # ── Add more entries here following the same pattern ──
 ]
