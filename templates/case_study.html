@@ -1,0 +1,548 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ cs.title }}Case Study{% endblock %}
+
+{% block extra_styles %}
+<style>
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    padding: 1.5rem 3rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .breadcrumb a { color: var(--muted); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--ink); }
+  .breadcrumb-sep { color: var(--warm); }
+
+  /* ── CASE STUDY HERO ── */
+  .cs-hero {
+    padding: 2.5rem 3rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    border-bottom: 1px solid var(--warm);
+  }
+
+  .cs-type-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.25rem 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .cs-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 0.6rem;
+  }
+
+  .cs-subtitle {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 1.75rem;
+  }
+
+  .cs-description {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .cs-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .cs-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--warm);
+    color: var(--muted);
+  }
+
+  .cs-stats {
+    display: flex;
+    gap: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--warm);
+    flex-wrap: wrap;
+  }
+  .cs-stat-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--ink);
+  }
+  .cs-stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+
+  /* ── PREVIEW CARD ── */
+  .preview-card {
+    background: var(--warm);
+    border: 1px solid #d5c9b8;
+    overflow: hidden;
+  }
+
+  .preview-card-header {
+    background: var(--ink);
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .preview-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #3a332b;
+  }
+  .preview-dot:first-child { background: #5a3a2a; }
+  .preview-card-filename {
+    margin-left: auto;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* PDF thumbnail area — shows page 1 rendered by PDF.js */
+  .preview-thumbnail {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: #e8ddd0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  #thumbnail-canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .preview-overlay {
+    position: absolute; inset: 0;
+    background: rgba(26,20,16,0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.25s;
+  }
+  .preview-thumbnail:hover .preview-overlay { background: rgba(26,20,16,0.45); }
+  .preview-play {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transition: opacity 0.25s;
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+  .preview-thumbnail:hover .preview-play { opacity: 1; }
+
+  .preview-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(160deg, #ddd0c0, #c8b89e);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-family: var(--serif);
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+  .preview-placeholder svg { opacity: 0.4; }
+
+  .preview-card-footer {
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #d5c9b8;
+  }
+  .preview-page-count { font-size: 0.75rem; color: var(--muted); }
+  .preview-download {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--warm);
+    padding-bottom: 1px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .preview-download:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── FULL PDF VIEWER ── */
+  .pdf-viewer-section {
+    padding: 5rem 3rem;
+  }
+  .pdf-viewer-label { margin-bottom: 1rem; }
+  .pdf-viewer-heading {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+  .pdf-viewer-heading em { font-style: italic; color: var(--accent); }
+
+  .pdf-viewer-wrap {
+    border: 1.5px solid var(--warm);
+    background: var(--warm);
+    overflow: hidden;
+  }
+
+  /* toolbar */
+  .pdf-toolbar {
+    background: var(--ink);
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .pdf-toolbar-title {
+    font-size: 0.78rem;
+    color: var(--cream);
+    letter-spacing: 0.08em;
+    flex: 1;
+  }
+  .pdf-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .pdf-nav-btn {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--cream);
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+  }
+  .pdf-nav-btn:hover { background: rgba(255,255,255,0.18); }
+  .pdf-nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .pdf-page-info {
+    font-size: 0.78rem;
+    color: var(--muted);
+    min-width: 80px;
+    text-align: center;
+  }
+  .pdf-zoom-btn {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--cream);
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+  }
+  .pdf-zoom-btn:hover { background: rgba(255,255,255,0.18); }
+
+  .pdf-canvas-area {
+    background: #3a332b;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    min-height: 600px;
+    align-items: flex-start;
+  }
+  #pdf-main-canvas {
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+    max-width: 100%;
+    display: block;
+  }
+
+  .pdf-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 600px;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-style: italic;
+    gap: 1rem;
+  }
+  .pdf-loading-spinner {
+    width: 32px; height: 32px;
+    border: 2px solid rgba(255,255,255,0.1);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .pdf-not-found {
+    background: var(--warm);
+    border: 1.5px dashed #d5c9b8;
+    padding: 4rem 3rem;
+    text-align: center;
+    color: var(--muted);
+  }
+  .pdf-not-found p { margin-top: 0.5rem; font-size: 0.9rem; line-height: 1.7; }
+
+  /* ── BACK NAV ── */
+  .cs-back {
+    padding: 3rem 3rem 0;
+  }
+
+  @media (max-width: 900px) {
+    .cs-hero { grid-template-columns: 1fr; gap: 2.5rem; padding: 2rem 1.5rem 3rem; }
+    .breadcrumb { padding: 1.5rem 1.5rem 0; }
+    .pdf-viewer-section { padding: 3rem 1.5rem; }
+    .pdf-toolbar { padding: 0.75rem 1rem; gap: 1rem; }
+    .pdf-canvas-area { padding: 1rem; }
+    .cs-back { padding: 2rem 1.5rem 0; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="/work">Work</a>
+  <span class="breadcrumb-sep">›</span>
+  <span>{{ cs.title }}</span>
+</div>
+
+<!-- HERO: INFO + PREVIEW CARD -->
+<section class="cs-hero">
+
+  <!-- LEFT: metadata -->
+  <div>
+    <span class="cs-type-badge">{{ cs.type }}</span>
+    <h1 class="cs-title">{{ cs.title }}</h1>
+    <p class="cs-subtitle">{{ cs.subtitle }}</p>
+    <p class="cs-description">{{ cs.description }}</p>
+
+    <div class="cs-tags">
+      {% for tag in cs.tags %}
+        <span class="cs-tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+
+    <div class="cs-stats">
+      {% for stat in cs.stats %}
+        <div>
+          <div class="cs-stat-num">{{ stat.number }}</div>
+          <div class="cs-stat-label">{{ stat.label }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- RIGHT: preview card -->
+  <div>
+    <div class="preview-card">
+      <div class="preview-card-header">
+        <div class="preview-dot"></div>
+        <div class="preview-dot"></div>
+        <div class="preview-dot"></div>
+        <span class="preview-card-filename">{{ cs.pdf_filename }}</span>
+      </div>
+
+      {% if pdf_exists %}
+        <div class="preview-thumbnail" onclick="scrollToViewer()">
+          <canvas id="thumbnail-canvas"></canvas>
+          <div class="preview-overlay">
+            <div class="preview-play">▶</div>
+          </div>
+        </div>
+      {% else %}
+        <div class="preview-placeholder">
+          <svg width="48" height="60" viewBox="0 0 48 60" fill="none">
+            <rect x="1" y="1" width="36" height="46" rx="2" stroke="#8a7d72" stroke-width="1.5"/>
+            <path d="M37 1l10 10v48H11V47" stroke="#8a7d72" stroke-width="1.5"/>
+            <path d="M37 1v10h10" stroke="#8a7d72" stroke-width="1.5"/>
+          </svg>
+          PDF not yet uploaded
+        </div>
+      {% endif %}
+
+      <div class="preview-card-footer">
+        <span class="preview-page-count" id="preview-page-count">
+          {% if pdf_exists %}Loading…{% else %}—{% endif %}
+        </span>
+        {% if pdf_exists %}
+          <a href="{{ url_for('static', filename='pdfs/' + cs.pdf_filename) }}"
+             download class="preview-download">Download PDF ↓</a>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if not pdf_exists %}
+      <p style="font-size:0.78rem; color:var(--muted); margin-top:0.75rem; line-height:1.6;">
+        To display this PDF, place <code>{{ cs.pdf_filename }}</code> in your
+        <code>static/pdfs/</code> folder and restart Flask.
+      </p>
+    {% endif %}
+  </div>
+
+</section>
+
+<!-- FULL PDF VIEWER -->
+<section class="pdf-viewer-section" id="pdf-viewer-section">
+  <p class="section-label pdf-viewer-label">Full Document</p>
+  <h2 class="pdf-viewer-heading">Read it <em>here</em></h2>
+
+  {% if pdf_exists %}
+    <div class="pdf-viewer-wrap">
+      <div class="pdf-toolbar">
+        <span class="pdf-toolbar-title">{{ cs.title }}</span>
+        <div class="pdf-nav">
+          <button class="pdf-nav-btn" id="btn-prev" onclick="changePage(-1)" disabled title="Previous page">‹</button>
+          <span class="pdf-page-info" id="page-info">— / —</span>
+          <button class="pdf-nav-btn" id="btn-next" onclick="changePage(1)" disabled title="Next page">›</button>
+        </div>
+        <div style="display:flex;gap:0.5rem;">
+          <button class="pdf-zoom-btn" onclick="changeZoom(-0.2)" title="Zoom out">−</button>
+          <button class="pdf-zoom-btn" onclick="changeZoom(0.2)" title="Zoom in">+</button>
+        </div>
+        <a href="{{ url_for('static', filename='pdfs/' + cs.pdf_filename) }}"
+           download style="font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase;
+           color:var(--muted); text-decoration:none; transition:color 0.2s;"
+           onmouseover="this.style.color='#f5f0e8'"
+           onmouseout="this.style.color=''">Download ↓</a>
+      </div>
+
+      <div class="pdf-canvas-area" id="pdf-canvas-area">
+        <div class="pdf-loading" id="pdf-loading">
+          <div class="pdf-loading-spinner"></div>
+          <span>Loading document…</span>
+        </div>
+        <canvas id="pdf-main-canvas" style="display:none;"></canvas>
+      </div>
+    </div>
+
+  {% else %}
+    <div class="pdf-not-found">
+      <svg width="48" height="60" viewBox="0 0 48 60" fill="none" style="margin:0 auto 1rem; display:block;">
+        <rect x="1" y="1" width="36" height="46" rx="2" stroke="#8a7d72" stroke-width="1.5"/>
+        <path d="M37 1l10 10v48H11V47" stroke="#8a7d72" stroke-width="1.5"/>
+        <path d="M37 1v10h10" stroke="#8a7d72" stroke-width="1.5"/>
+      </svg>
+      <strong style="font-family:var(--serif);font-size:1.1rem;font-weight:400;">PDF not yet uploaded</strong>
+      <p>
+        Place <code>{{ cs.pdf_filename }}</code> inside your <code>static/pdfs/</code> folder
+        and restart the Flask server. The viewer and thumbnail will appear automatically.
+      </p>
+    </div>
+  {% endif %}
+</section>
+
+{% if pdf_exists %}
+<!-- PDF.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  const PDF_URL = "{{ url_for('static', filename='pdfs/' + cs.pdf_filename) }}";
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  let pdfDoc     = null;
+  let currentPage = 1;
+  let zoomScale  = 1.4;
+
+  const mainCanvas  = document.getElementById('pdf-main-canvas');
+  const thumbCanvas = document.getElementById('thumbnail-canvas');
+  const loading     = document.getElementById('pdf-loading');
+  const pageInfo    = document.getElementById('page-info');
+  const btnPrev     = document.getElementById('btn-prev');
+  const btnNext     = document.getElementById('btn-next');
+  const pageCountEl = document.getElementById('preview-page-count');
+
+  async function renderPage(num, canvas, scale) {
+    const page = await pdfDoc.getPage(num);
+    const viewport = page.getViewport({ scale });
+    canvas.width  = viewport.width;
+    canvas.height = viewport.height;
+    await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+  }
+
+  async function loadPDF() {
+    try {
+      pdfDoc = await pdfjsLib.getDocument(PDF_URL).promise;
+      const total = pdfDoc.numPages;
+
+      // Update UI
+      pageCountEl.textContent = total + ' page' + (total !== 1 ? 's' : '');
+      pageInfo.textContent    = `1 / ${total}`;
+      btnNext.disabled        = total <= 1;
+      btnPrev.disabled        = true;
+
+      // Render thumbnail (page 1, small scale)
+      await renderPage(1, thumbCanvas, 0.6);
+
+      // Render main viewer
+      loading.style.display = 'none';
+      mainCanvas.style.display = 'block';
+      await renderPage(1, mainCanvas, zoomScale);
+
+    } catch (err) {
+      loading.innerHTML = '<p style="color:#c8552a;font-family:var(--serif);font-style:italic;">Could not load PDF.</p>';
+      console.error(err);
+    }
+  }
+
+  async function changePage(delta) {
+    const newPage = currentPage + delta;
+    if (newPage < 1 || newPage > pdfDoc.numPages) return;
+    currentPage = newPage;
+    pageInfo.textContent = `${currentPage} / ${pdfDoc.numPages}`;
+    btnPrev.disabled = currentPage === 1;
+    btnNext.disabled = currentPage === pdfDoc.numPages;
+    await renderPage(currentPage, mainCanvas, zoomScale);
+    document.getElementById('pdf-viewer-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  async function changeZoom(delta) {
+    zoomScale = Math.min(3, Math.max(0.5, zoomScale + delta));
+    await renderPage(currentPage, mainCanvas, zoomScale);
+  }
+
+  function scrollToViewer() {
+    document.getElementById('pdf-viewer-section').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changePage(1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   changePage(-1);
+  });
+
+  loadPDF();
+</script>
+{% endif %}
+
+{% endblock %}

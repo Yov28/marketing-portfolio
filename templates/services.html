@@ -1,0 +1,367 @@
+{% extends 'base.html' %}
+
+{% block title %}Services — Your Name{% endblock %}
+
+{% block extra_styles %}
+<style>
+  .services-hero {
+    padding: 7rem 3rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    border-bottom: 1px solid var(--warm);
+  }
+
+  .services-hero-sub {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 440px;
+  }
+
+  /* ── SERVICE CARDS ── */
+  .services-list {
+    padding: 5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--warm);
+  }
+
+  .service-card {
+    background: var(--cream);
+    padding: 2.5rem 3rem;
+    display: grid;
+    grid-template-columns: 60px 1fr 180px;
+    gap: 2rem;
+    align-items: start;
+    cursor: default;
+    transition: background 0.25s;
+  }
+  .service-card:hover { background: var(--ink); }
+
+  .service-number {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+    transition: color 0.25s;
+    padding-top: 0.2rem;
+  }
+  .service-card:hover .service-number { color: var(--accent); }
+
+  .service-title {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    font-weight: 300;
+    margin-bottom: 0.75rem;
+    transition: color 0.25s;
+  }
+  .service-card:hover .service-title { color: var(--cream); }
+
+  .service-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.75;
+    transition: color 0.25s;
+  }
+  .service-card:hover .service-desc { color: var(--warm); }
+
+  .service-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: flex-end;
+  }
+  .service-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.25s;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--warm);
+  }
+  .service-card:hover .service-tag {
+    color: var(--warm);
+    border-color: rgba(255,255,255,0.15);
+  }
+
+  /* ── PROCESS ── */
+  .process-section {
+    padding: 6rem 3rem;
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .process-section .section-label { color: var(--accent); }
+  .process-section .section-title { color: var(--cream); }
+  .process-section .section-title em { color: var(--accent); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .process-step {
+    border-top: 1.5px solid rgba(255,255,255,0.1);
+    padding-top: 1.5rem;
+  }
+  .process-step-num {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .process-step-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+    color: var(--cream);
+  }
+  .process-step p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── PRICING ── */
+  .pricing-section { padding: 6rem 3rem; }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--warm);
+    margin-top: 3rem;
+  }
+  .pricing-card {
+    background: var(--cream);
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .pricing-card.featured {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .pricing-tier {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .pricing-price {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .pricing-period { font-size: 0.8rem; color: var(--muted); margin-bottom: 2rem; }
+  .pricing-card.featured .pricing-period { color: var(--warm); }
+  .pricing-features {
+    list-style: none;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 2.5rem;
+  }
+  .pricing-features li {
+    font-size: 0.9rem;
+    color: var(--muted);
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .pricing-card.featured .pricing-features li { color: var(--warm); }
+  .pricing-features li::before {
+    content: '–';
+    position: absolute; left: 0;
+    color: var(--accent);
+  }
+
+  @media (max-width: 900px) {
+    .services-hero { grid-template-columns: 1fr; padding: 5rem 1.5rem 3rem; gap: 2rem; }
+    .service-card { grid-template-columns: 40px 1fr; }
+    .service-tags { display: none; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .services-list, .pricing-section { padding: 3rem 1.5rem; }
+    .process-section { padding: 4rem 1.5rem; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="services-hero">
+  <div>
+    <p class="section-label">What I Offer</p>
+    <h1 class="section-title">Services built<br>for <em>growth.</em></h1>
+  </div>
+  <p class="services-hero-sub">
+    Whether you need a full brand overhaul, a targeted campaign, or ongoing
+    strategic support, I tailor every engagement to your specific goals,
+    audience, and budget.
+  </p>
+</section>
+
+<!-- SERVICE LIST -->
+<div class="services-list">
+  <div class="service-card">
+    <span class="service-number">01</span>
+    <div>
+      <h2 class="service-title">Brand Strategy</h2>
+      <p class="service-desc">
+        Positioning, messaging, tone of voice, and visual identity direction.
+        I help you define who you are, who you're for, and how you stand out.
+      </p>
+    </div>
+    <div class="service-tags">
+      <span class="service-tag">Positioning</span>
+      <span class="service-tag">Messaging</span>
+      <span class="service-tag">Tone of Voice</span>
+    </div>
+  </div>
+
+  <div class="service-card">
+    <span class="service-number">02</span>
+    <div>
+      <h2 class="service-title">Campaign Planning & Execution</h2>
+      <p class="service-desc">
+        End-to-end integrated campaigns across paid, owned, and earned channels.
+        From brief to launch and performance reporting.
+      </p>
+    </div>
+    <div class="service-tags">
+      <span class="service-tag">Paid Media</span>
+      <span class="service-tag">Launch Plans</span>
+      <span class="service-tag">Reporting</span>
+    </div>
+  </div>
+
+  <div class="service-card">
+    <span class="service-number">03</span>
+    <div>
+      <h2 class="service-title">Content Marketing & SEO</h2>
+      <p class="service-desc">
+        Content strategy, editorial planning, and SEO optimisation that build
+        sustainable organic growth and authority in your space.
+      </p>
+    </div>
+    <div class="service-tags">
+      <span class="service-tag">Content Strategy</span>
+      <span class="service-tag">SEO</span>
+      <span class="service-tag">Blogs & Guides</span>
+    </div>
+  </div>
+
+  <div class="service-card">
+    <span class="service-number">04</span>
+    <div>
+      <h2 class="service-title">Social Media Strategy</h2>
+      <p class="service-desc">
+        Channel strategy, content calendar, community management guidelines,
+        and paid social to grow and engage your audience.
+      </p>
+    </div>
+    <div class="service-tags">
+      <span class="service-tag">LinkedIn</span>
+      <span class="service-tag">Instagram</span>
+      <span class="service-tag">TikTok</span>
+    </div>
+  </div>
+
+  <div class="service-card">
+    <span class="service-number">05</span>
+    <div>
+      <h2 class="service-title">Email Marketing & CRM</h2>
+      <p class="service-desc">
+        Lifecycle email strategy, automation flows, segmentation, and
+        deliverability — turning your list into a reliable revenue channel.
+      </p>
+    </div>
+    <div class="service-tags">
+      <span class="service-tag">Automation</span>
+      <span class="service-tag">Nurture Flows</span>
+      <span class="service-tag">A/B Testing</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <p class="section-label">How I Work</p>
+  <h2 class="section-title">My <em>Process</em></h2>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="process-step-num">01</div>
+      <h3 class="process-step-title">Discovery</h3>
+      <p>Deep dive into your brand, audience, competitors, and goals. No assumptions.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">02</div>
+      <h3 class="process-step-title">Strategy</h3>
+      <p>A clear, documented plan with objectives, channels, messaging, and KPIs.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">03</div>
+      <h3 class="process-step-title">Execution</h3>
+      <p>Building and launching campaigns with rigour, creativity, and attention to detail.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">04</div>
+      <h3 class="process-step-title">Optimise</h3>
+      <p>Ongoing measurement, testing, and refinement to compound results over time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section">
+  <p class="section-label">Investment</p>
+  <h2 class="section-title">Simple, <em>transparent</em> pricing</h2>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <p class="pricing-tier">Starter</p>
+      <div class="pricing-price">£X,XXX</div>
+      <p class="pricing-period">per month</p>
+      <ul class="pricing-features">
+        <li>Brand audit & recommendations</li>
+        <li>Monthly content plan</li>
+        <li>1 channel management</li>
+        <li>Monthly report</li>
+        <li>2 strategy calls/mo</li>
+      </ul>
+      <a href="/contact" class="btn">Get Started</a>
+    </div>
+    <div class="pricing-card featured">
+      <p class="pricing-tier">Growth</p>
+      <div class="pricing-price">£X,XXX</div>
+      <p class="pricing-period">per month · most popular</p>
+      <ul class="pricing-features">
+        <li>Full brand strategy</li>
+        <li>Integrated campaign planning</li>
+        <li>3 channel management</li>
+        <li>SEO & content programme</li>
+        <li>Weekly calls & reporting</li>
+      </ul>
+      <a href="/contact" class="btn btn-filled">Get Started</a>
+    </div>
+    <div class="pricing-card">
+      <p class="pricing-tier">Enterprise</p>
+      <div class="pricing-price">Custom</div>
+      <p class="pricing-period">bespoke engagement</p>
+      <ul class="pricing-features">
+        <li>Everything in Growth</li>
+        <li>Fractional CMO support</li>
+        <li>Team training & workshops</li>
+        <li>Unlimited channels</li>
+        <li>Dedicated Slack channel</li>
+      </ul>
+      <a href="/contact" class="btn">Let's Talk</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Your Name — Marketing Portfolio{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #1a1410;
+      --cream:  #f5f0e8;
+      --warm:   #e8ddd0;
+      --accent: #c8552a;
+      --muted:  #8a7d72;
+      --serif:  'Cormorant Garamond', Georgia, serif;
+      --sans:   'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 3rem;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--warm);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+    /* ── MAIN ── */
+    main { flex: 1; padding-top: 5rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: var(--warm);
+      padding: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer .footer-name {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 300;
+      color: var(--cream);
+    }
+
+    footer .footer-links { display: flex; gap: 2rem; list-style: none; }
+    footer .footer-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    footer .footer-links a:hover { color: var(--cream); }
+
+    footer .footer-copy {
+      font-size: 0.75rem;
+      color: var(--muted);
+      width: 100%;
+      margin-top: 1rem;
+      border-top: 1px solid #2e2820;
+      padding-top: 1rem;
+    }
+
+    /* ── SHARED UTILITIES ── */
+    .section { padding: 6rem 3rem; }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--accent); }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover { background: var(--ink); color: var(--cream); }
+    .btn-filled { background: var(--accent); border-color: var(--accent); color: var(--cream); }
+    .btn-filled:hover { background: #b04420; border-color: #b04420; color: var(--cream); }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .section { padding: 4rem 1.5rem; }
+      footer { padding: 2rem 1.5rem; }
+    }
+  </style>
+  {% block extra_styles %}{% endblock %}
+</head>
+<body>
+
+<nav>
+  <a href="/work" class="nav-logo">Georgia Thomas</a>
+  <ul class="nav-links">
+    <!-- <li><a href="/" class="{{ 'active' if request.endpoint == 'index' }}">Home</a></li> -->
+    <!-- <li><a href="/about" class="{{ 'active' if request.endpoint == 'about' }}">About</a></li> -->
+    <li><a href="/work" class="{{ 'active' if request.endpoint == 'work' }}">Work</a></li>
+    <!-- <li><a href="/services" class="{{ 'active' if request.endpoint == 'services' }}">Services</a></li> -->
+    <li><a href="/contact" class="{{ 'active' if request.endpoint == 'contact' }}">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <span class="footer-name">Georgia Thomas</span>
+  <ul class="footer-links">
+    <li><a href="https://www.linkedin.com/in/georgia-thomas-llm-611b8a236/">LinkedIn</a></li>
+    <!-- <li><a href="#">Instagram</a></li>
+    <li><a href="#">Twitter / X</a></li> -->
+    <li><a href="mailto:gsthomas07@outlook.com">Email</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Georgia Thomas. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

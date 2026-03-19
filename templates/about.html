@@ -1,0 +1,289 @@
+{% extends 'base.html' %}
+
+{% block title %}About — Georgia Thomas{% endblock %}
+
+{% block extra_styles %}
+<style>
+  .about-hero {
+    padding: 6rem 3rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: end;
+    border-bottom: 1px solid var(--warm);
+  }
+
+  .about-photo {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--warm);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  /* Placeholder shown if no real image */
+  .about-photo-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #ddd0c0, #c8b89e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .about-intro-label { margin-bottom: 1rem; }
+  .about-intro-title {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+  }
+  .about-intro-title em { font-style: italic; color: var(--accent); }
+  .about-intro-body { color: var(--muted); line-height: 1.8; max-width: 480px; }
+  .about-intro-body p + p { margin-top: 1rem; }
+
+  /* ── BIO BLOCKS ── */
+  .bio-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: var(--warm);
+    margin: 0;
+  }
+
+  .bio-block {
+    background: var(--cream);
+    padding: 3.5rem 3rem;
+  }
+
+  .bio-block-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+  .bio-block-title {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+    margin-bottom: 1rem;
+  }
+  .bio-block p { color: var(--muted); line-height: 1.75; }
+
+  /* ── SKILLS LIST ── */
+  .skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .skill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--warm);
+    font-size: 0.9rem;
+  }
+  .skill-bar {
+    width: 100px;
+    height: 2px;
+    background: var(--warm);
+    position: relative;
+  }
+  .skill-bar::after {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    height: 100%;
+    background: var(--accent);
+    width: var(--pct, 80%);
+  }
+
+  /* ── EXPERIENCE TIMELINE ── */
+  .timeline { padding: 6rem 3rem; }
+  .timeline-title {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 3rem;
+  }
+  .timeline-title em { font-style: italic; color: var(--accent); }
+
+  .timeline-list {
+    border-left: 1.5px solid var(--warm);
+    padding-left: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+  .timeline-item { position: relative; }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -2.75rem; top: 0.4rem;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 1.5px var(--accent);
+  }
+  .timeline-year {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+  .timeline-role {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: 0.2rem;
+  }
+  .timeline-company { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.5rem; }
+  .timeline-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+  @media (max-width: 768px) {
+    .about-hero { grid-template-columns: 1fr; gap: 2rem; padding: 5rem 1.5rem 3rem; }
+    .bio-section { grid-template-columns: 1fr; }
+    .timeline { padding: 4rem 1.5rem; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ABOUT HERO -->
+<section class="about-hero">
+  <div>
+    <p class="section-label about-intro-label">Profile</p>
+    <h1 class="about-intro-title">
+      BA Hons 2.1 University of Exeter<br>
+      LLM Merit University of Edinburgh<br>
+      <em>Professional Experience in Marketing and Communications</em>
+    </h1>
+    <div class="about-intro-body">
+      <p>
+        Motivated graduate with professional experience in marketing and communications, producing
+        clear and engaging written and digital content for diverse audiences. Experienced in creating
+        newsletters, online communications and user-focused resources, including a digital student guide
+        covering accessibility and support services. Skilled at putting complex information into clear,
+        accessible content and collaborating with stakeholders to deliver effective communications.
+        Organised, reliable and commercially aware, with strong interpersonal skills and an interest in
+        supporting customer-focused marketing and business growth.
+      </p>
+      <p>
+        I believe great marketing starts with understanding people. Whether I'm building a brand
+        from scratch or scaling an existing one, I bring curiosity, rigour, and a genuine
+        passion for storytelling.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- BIO BLOCKS -->
+<div class="bio-section">
+  <div class="bio-block">
+    <p class="bio-block-label">What I Do</p>
+    <h2 class="bio-block-title">My Approach</h2>
+    <p>
+      Every great campaign starts with a great insight. I combine qualitative research
+      with quantitative analysis to uncover what really motivates your audience -
+      then build messaging that cuts through the noise.
+    </p>
+  </div>
+
+  <div class="bio-block">
+    <p class="bio-block-label">Education</p>
+    <h2 class="bio-block-title">Master of Law in Global Environment and Climate Change Law</h2>
+    <p>
+      University of Edinburgh, Old College, UK<br>
+      Sep 2024 - Oct 2025<br>
+      Completed a dissertation entitled: Towards Urban Resilience and Sustainability – Integrating
+      Climate Adaption and Disaster Risk Reduction in International Law. This provided legal and
+      policy reform suggestions for more sustainable, resilient and equitable development.
+      Main study interests: climate, environment, corporate and sustainable development law.
+      Cultivating a strong understanding of international, EU and UK legal frameworks, legislation
+      and regimes, and proposing potential legal and policy reforms.
+      Performing well in group presentations analysing the outcome of UK case law and in an
+      individual project addressing gaps in corporate sustainability law; commended for my
+      presentation design and delivery skills.
+      Course representative for ‘Issues in Law and Sustainable Development’
+      , working with peers
+      and the lecturer towards continuous improvement in the programme.
+      Active member of the university badminton team, competing across Scotland.
+    </p>
+  </div>
+
+  <div class="bio-block">
+    <p class="bio-block-label">Core Skills</p>
+    <h2 class="bio-block-title">What I Bring</h2>
+    <div class="skills-list">
+      <div class="skill-item">
+        <span>Brand Strategy</span>
+        <div class="skill-bar" style="--pct: 92%"></div>
+      </div>
+      <div class="skill-item">
+        <span>Content Marketing</span>
+        <div class="skill-bar" style="--pct: 88%"></div>
+      </div>
+      <div class="skill-item">
+        <span>Paid Media (PPC)</span>
+        <div class="skill-bar" style="--pct: 80%"></div>
+      </div>
+      <div class="skill-item">
+        <span>SEO / Growth</span>
+        <div class="skill-bar" style="--pct: 78%"></div>
+      </div>
+      <div class="skill-item">
+        <span>Email & CRM</span>
+        <div class="skill-bar" style="--pct: 85%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bio-block">
+    <p class="bio-block-label">Tools & Platforms</p>
+    <h2 class="bio-block-title">My Stack</h2>
+    <p style="line-height:2;">
+      HubSpot · Salesforce · Google Ads · Meta Ads ·
+      Mailchimp · SEMrush · Ahrefs · Google Analytics ·
+      Looker Studio · Figma · Notion · Slack
+    </p>
+  </div>
+</div>
+
+<!-- EXPERIENCE TIMELINE -->
+<section class="timeline">
+  <h2 class="timeline-title">Experience &amp; <em>Journey</em></h2>
+  <div class="timeline-list">
+    <div class="timeline-item">
+      <p class="timeline-year">2022 — Present</p>
+      <h3 class="timeline-role">Senior Marketing Manager</h3>
+      <p class="timeline-company">Company Name, City</p>
+      <p class="timeline-desc">Led a team of X, managed £Xm budget, delivered Y% growth in Z.</p>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-year">2020 — 2022</p>
+      <h3 class="timeline-role">Marketing Strategist</h3>
+      <p class="timeline-company">Company Name, City</p>
+      <p class="timeline-desc">Developed and executed integrated campaigns across B2B and B2C verticals.</p>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-year">2018 — 2020</p>
+      <h3 class="timeline-role">Digital Marketing Executive</h3>
+      <p class="timeline-company">Company Name, City</p>
+      <p class="timeline-desc">Managed SEO, PPC and email programmes for a portfolio of brands.</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

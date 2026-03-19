@@ -1,0 +1,258 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact — Georgia Thomas{% endblock %}
+
+{% block extra_styles %}
+<style>
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 5rem);
+  }
+
+  /* LEFT PANEL */
+  .contact-info {
+    padding: 6rem 4rem;
+    background: var(--ink);
+    color: var(--cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .contact-info .section-label { color: var(--accent); margin-bottom: 1rem; }
+  .contact-info .section-title { color: var(--cream); margin-bottom: 2rem; }
+  .contact-info .section-title em { color: var(--accent); }
+
+  .contact-blurb {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 380px;
+    margin-bottom: 3rem;
+  }
+
+  .contact-details { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-detail { }
+  .contact-detail-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+  .contact-detail-value {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--cream);
+    text-decoration: none;
+  }
+  a.contact-detail-value:hover { color: var(--accent); }
+
+  .contact-socials {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .contact-socials a {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .contact-socials a:hover { color: var(--cream); border-color: var(--accent); }
+
+  /* RIGHT PANEL — FORM */
+  .contact-form-panel {
+    padding: 6rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .form-heading {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    color: var(--ink);
+  }
+
+  .form-group { margin-bottom: 1.75rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background: transparent;
+    border: 1.5px solid var(--warm);
+    border-radius: 0;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--ink);
+  }
+  .form-group textarea { resize: vertical; min-height: 140px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  #form-feedback {
+    margin-top: 1rem;
+    font-size: 0.88rem;
+    color: var(--accent);
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .contact-layout { grid-template-columns: 1fr; }
+    .contact-info { padding: 4rem 1.5rem; }
+    .contact-form-panel { padding: 3rem 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="contact-layout">
+
+  <!-- LEFT: INFO -->
+  <div class="contact-info">
+    <div>
+      <p class="section-label">Get In Touch</p>
+      <h1 class="section-title">Let's work<br><em>together.</em></h1>
+      <p class="contact-blurb">
+        Whether you have a specific project in mind or just want to explore what's possible,
+        I'd love to hear from you. I typically respond within one business day.
+      </p>
+
+      <div class="contact-details">
+        <div class="contact-detail">
+          <p class="contact-detail-label">Email</p>
+          <a href="mailto:you@email.com" class="contact-detail-value">gsthomas07@outlook.com</a>
+        </div>
+        <div class="contact-detail">
+          <p class="contact-detail-label">Location</p>
+          <span class="contact-detail-value">Great Notley, Essex</span>
+        </div>
+        <div class="contact-detail">
+          <p class="contact-detail-label">Availability</p>
+          <span class="contact-detail-value">Ready to start</span>
+        </div>
+      </div>
+
+      <div class="contact-socials">
+        <a href="https://www.linkedin.com/in/georgia-thomas-llm-611b8a236/">LinkedIn</a>
+        <!-- <a href="#">Instagram</a>
+        <a href="#">Twitter / X</a> -->
+      </div>
+    </div>
+
+    <!-- <p style="font-family:var(--serif); font-style:italic; font-size:1.1rem; color:var(--muted); max-width:300px; line-height:1.6;">
+      "Good marketing makes the company look smart. Great marketing makes the customer feel smart."
+    </p> -->
+  </div>
+
+  <!-- RIGHT: FORM -->
+  <div class="contact-form-panel">
+    <h2 class="form-heading">Send me a message</h2>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="Jane Smith" />
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="jane@company.com" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="company">Company (Optional)</label>
+      <input type="text" id="company" name="company" placeholder="Company Name" />
+    </div>
+
+    <!-- <div class="form-group">
+      <label for="service">Service Interested In</label>
+      <select id="service" name="service">
+        <option value="" disabled selected>Select a service…</option>
+        <option>Brand Strategy</option>
+        <option>Campaign Planning</option>
+        <option>Content & SEO</option>
+        <option>Social Media</option>
+        <option>Email Marketing</option>
+        <option>Other / Not Sure</option>
+      </select>
+    </div> -->
+
+    <div class="form-group">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" placeholder="Tell me about your project, goals, and timeline…"></textarea>
+    </div>
+
+    <button class="btn btn-filled" onclick="submitForm()" style="width:100%; font-size:0.82rem;">
+      Send Message
+    </button>
+    <p id="form-feedback"></p>
+  </div>
+
+</div>
+
+<script>
+async function submitForm() {
+  const name    = document.getElementById('name').value.trim();
+  const email   = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+  const fb      = document.getElementById('form-feedback');
+
+  if (!name || !email || !message) {
+    fb.style.display = 'block';
+    fb.style.color = '#c8552a';
+    fb.textContent = 'Please fill in your name, email, and message.';
+    return;
+  }
+
+  try {
+    const res = await fetch('/send-message', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name, email,
+        company: document.getElementById('company').value,
+        service: document.getElementById('service').value,
+        message
+      })
+    });
+    const data = await res.json();
+    fb.style.display = 'block';
+    fb.style.color = '#2a7a2a';
+    fb.textContent = 'Message sent! I\'ll be in touch soon.';
+  } catch (e) {
+    fb.style.display = 'block';
+    fb.style.color = '#c8552a';
+    fb.textContent = 'Something went wrong. Please email me directly.';
+  }
+}
+</script>
+{% endblock %}

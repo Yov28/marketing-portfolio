@@ -1,0 +1,390 @@
+{% extends 'base.html' %}
+
+{% block title %}Portfolio - Georgia Thomas{% endblock %}
+
+{% block extra_styles %}
+<style>
+  .work-hero {
+    padding: 7rem 3rem 4rem;
+    border-bottom: 1px solid var(--warm);
+  }
+
+  /* ── FILTER TABS ── */
+  .filter-row {
+    display: flex;
+    gap: 0;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 0.55rem 1.5rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1.5px solid var(--warm);
+    background: transparent;
+    cursor: pointer;
+    color: var(--muted);
+    margin-right: -1.5px;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+    z-index: 1;
+  }
+
+  /* ── CASE STUDY GRID ── */
+  .case-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .case-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--warm);
+    min-height: 400px;
+  }
+  .case-row:nth-child(even) .case-info { order: -1; }
+
+  .case-visual {
+    background: var(--warm);
+    position: relative;
+    overflow: hidden;
+    min-height: 380px;
+  }
+  .case-visual img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .case-visual-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--warm), #c8b89e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+  .case-visual-number {
+    position: absolute; top: 2rem; left: 2rem;
+    font-family: var(--serif);
+    font-size: 5rem;
+    font-weight: 300;
+    color: rgba(26,20,16,0.1);
+    line-height: 1;
+  }
+
+  .case-info {
+    padding: 3.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-left: 1px solid var(--warm);
+  }
+  .case-row:nth-child(even) .case-info {
+    border-left: none;
+    border-right: 1px solid var(--warm);
+  }
+
+  .case-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .case-title {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .case-desc {
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 2rem;
+  }
+
+  .case-results {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .case-result-item { }
+  .case-result-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--ink);
+  }
+  .case-result-num em { font-style: italic; color: var(--accent); }
+  .case-result-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .case-link {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 0.1rem;
+    display: inline-block;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .case-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  @media (max-width: 768px) {
+    .work-hero { padding: 5rem 1.5rem 3rem; }
+    .case-row { grid-template-columns: 1fr; }
+    .case-row:nth-child(even) .case-info { order: 0; }
+    .case-info { border-left: none !important; border-right: none !important; padding: 2.5rem 1.5rem; }
+    .case-visual { min-height: 260px; }
+    .pub-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  /* ── PUB CARDS ── */
+  .pub-card {
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem;
+    text-decoration: none;
+    color: var(--ink);
+    transition: background 0.25s;
+  }
+  .pub-card:hover { background: var(--ink); color: var(--cream); }
+
+  .pub-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+  .pub-type-badge {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.2rem 0.6rem;
+  }
+  .pub-arrow {
+    font-size: 1.1rem;
+    color: var(--muted);
+    transition: color 0.25s;
+  }
+  .pub-card:hover .pub-arrow { color: var(--cream); }
+
+  .pub-icon {
+    color: var(--ink);
+    opacity: 0.25;
+    margin-bottom: 1.25rem;
+    transition: opacity 0.25s;
+  }
+  .pub-card:hover .pub-icon { color: var(--cream); opacity: 0.35; }
+
+  .pub-title {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+    transition: color 0.25s;
+  }
+  .pub-subtitle {
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    transition: color 0.25s;
+  }
+  .pub-card:hover .pub-subtitle { color: var(--warm); }
+  .pub-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+    flex: 1;
+    transition: color 0.25s;
+  }
+  .pub-card:hover .pub-desc { color: #9a8d82; }
+
+  .pub-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .pub-tag {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--warm);
+    color: var(--muted);
+    transition: border-color 0.25s, color 0.25s;
+  }
+  .pub-card:hover .pub-tag { border-color: rgba(255,255,255,0.15); color: var(--warm); }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- WORK HERO 
+<section class="work-hero">
+  <p class="section-label">Portfolio</p>
+  <h1 class="section-title">Selected <em>Work</em></h1>
+  <p style="color:var(--muted); max-width:520px; line-height:1.75; margin-bottom:1.5rem;">
+    A curated selection of campaigns, brand strategies, and growth projects
+    that delivered measurable results.
+  </p>
+  <div class="filter-row">
+    <button class="filter-btn active">All</button>
+    <button class="filter-btn">Brand Strategy</button>
+    <button class="filter-btn">Campaigns</button>
+    <button class="filter-btn">Content</button>
+    <button class="filter-btn">SEO & Growth</button>
+    <button class="filter-btn">Social Media</button>
+  </div>
+</section>
+-->
+
+<!-- 
+<div class="case-grid">
+
+
+  <div class="case-row">
+    <div class="case-visual">
+      <div class="case-visual-placeholder">Project Image</div>
+      <div class="case-visual-number">01</div>
+    </div>
+    <div class="case-info">
+      <p class="case-tag">Brand Strategy</p>
+      <h2 class="case-title">Project Title One</h2>
+      <p class="case-desc">
+        Brief description of the brief: what the client needed, what challenge
+        you were solving, and the strategic approach you took.
+      </p>
+      <div class="case-results">
+        <div class="case-result-item">
+          <div class="case-result-num">+120<em>%</em></div>
+          <div class="case-result-label">Brand Awareness</div>
+        </div>
+        <div class="case-result-item">
+          <div class="case-result-num">3.2<em>×</em></div>
+          <div class="case-result-label">Conversion Rate</div>
+        </div>
+      </div>
+      <a href="#" class="case-link">View Case Study →</a>
+    </div>
+  </div>
+
+
+  <div class="case-row">
+    <div class="case-visual">
+      <div class="case-visual-placeholder">Project Image</div>
+      <div class="case-visual-number">02</div>
+    </div>
+    <div class="case-info">
+      <p class="case-tag">Campaign Strategy</p>
+      <h2 class="case-title">Project Title Two</h2>
+      <p class="case-desc">
+        A multi-channel launch campaign designed to break into a competitive
+        market. Covered paid, organic, and influencer channels.
+      </p>
+      <div class="case-results">
+        <div class="case-result-item">
+          <div class="case-result-num">£2<em>m</em></div>
+          <div class="case-result-label">Revenue Generated</div>
+        </div>
+        <div class="case-result-item">
+          <div class="case-result-num">5.1<em>×</em></div>
+          <div class="case-result-label">ROAS</div>
+        </div>
+      </div>
+      <a href="#" class="case-link">View Case Study →</a>
+    </div>
+  </div>
+
+
+  <div class="case-row">
+    <div class="case-visual">
+      <div class="case-visual-placeholder">Project Image</div>
+      <div class="case-visual-number">03</div>
+    </div>
+    <div class="case-info">
+      <p class="case-tag">Content & SEO</p>
+      <h2 class="case-title">Project Title Three</h2>
+      <p class="case-desc">
+        Rebuilt organic traffic from the ground up through a content hub
+        strategy, technical SEO improvements, and strategic link building.
+      </p>
+      <div class="case-results">
+        <div class="case-result-item">
+          <div class="case-result-num">+340<em>%</em></div>
+          <div class="case-result-label">Organic Traffic</div>
+        </div>
+        <div class="case-result-item">
+          <div class="case-result-num">18<em>mo</em></div>
+          <div class="case-result-label">Timeline</div>
+        </div>
+      </div>
+      <a href="#" class="case-link">View Case Study →</a>
+    </div>
+  </div>
+
+</div> -->
+
+<!-- PDF PUBLICATIONS -->
+{% if case_studies %}
+<section class="section" style="border-top: 1px solid var(--warm);">
+  <p class="section-label">Newsletters & Guides</p>
+  <h2 class="section-title">Published <em>Work</em></h2>
+  <p style="color:var(--muted); max-width:480px; line-height:1.75; margin-bottom:2.5rem;">
+    A selection of work produced during my marketing and communications roles.
+  </p>
+
+  <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:1.5px; background:var(--warm);" class="pub-grid">
+    {% for cs in case_studies %}
+    <a href="/work/{{ cs.slug }}" class="pub-card">
+      <div class="pub-card-top">
+        <span class="pub-type-badge">{{ cs.type }}</span>
+        <span class="pub-arrow">→</span>
+      </div>
+      <svg class="pub-icon" width="36" height="44" viewBox="0 0 36 44" fill="none">
+        <rect x="0.75" y="0.75" width="26.5" height="34.5" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M27.25 0.75l8 8V43.25H8.75V35.25" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M27.25 0.75v8h8" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <h3 class="pub-title">{{ cs.title }}</h3>
+      <p class="pub-subtitle">{{ cs.subtitle }}</p>
+      <p class="pub-desc">{{ cs.description[:120] }}{% if cs.description|length > 120 %}…{% endif %}</p>
+      <div class="pub-tags">
+        {% for tag in cs.tags[:3] %}
+          <span class="pub-tag">{{ tag }}</span>
+        {% endfor %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

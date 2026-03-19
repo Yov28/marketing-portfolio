@@ -1,0 +1,313 @@
+{% extends 'base.html' %}
+
+{% block title %}Your Name — Marketing Portfolio{% endblock %}
+
+{% block extra_styles %}
+<style>
+  /* ── HERO ── */
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, #e0d4c0 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, #ddd0c0 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-headline {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 9vw, 8rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--ink);
+    max-width: 900px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-headline em { font-style: italic; color: var(--accent); }
+
+  .hero-sub {
+    max-width: 480px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; right: 3rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .hero-scroll::after {
+    content: '';
+    width: 1px; height: 48px;
+    background: var(--muted);
+    animation: scrollLine 1.6s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%   { transform: scaleY(0); transform-origin: top; }
+    50%  { transform: scaleY(1); transform-origin: top; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-bar {
+    background: var(--ink);
+    padding: 1rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    gap: 3rem;
+    animation: marquee 18s linear infinite;
+  }
+  .marquee-track span {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--warm);
+    letter-spacing: 0.06em;
+  }
+  .marquee-track span.dot {
+    font-style: normal;
+    font-size: 0.5rem;
+    color: var(--accent);
+    align-self: center;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── FEATURED WORK ── */
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: var(--warm);
+    margin-top: 3rem;
+  }
+
+  .work-card {
+    background: var(--cream);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 320px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .work-card:hover { background: var(--ink); color: var(--cream); }
+  .work-card:hover .work-card-tag { color: var(--accent); }
+  .work-card:hover .work-card-title { color: var(--cream); }
+  .work-card:hover .work-card-arrow { opacity: 1; }
+
+  .work-card-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .work-card-title {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.2;
+    margin: 1rem 0 0.5rem;
+  }
+
+  .work-card-desc { font-size: 0.88rem; color: var(--muted); }
+  .work-card:hover .work-card-desc { color: var(--warm); }
+
+  .work-card-arrow {
+    position: absolute; top: 2rem; right: 2rem;
+    font-size: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+    color: var(--accent);
+  }
+
+  /* ── STATS ── */
+  .stats-section {
+    display: flex;
+    justify-content: space-around;
+    padding: 5rem 3rem;
+    border-top: 1px solid var(--warm);
+    border-bottom: 1px solid var(--warm);
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .stat { text-align: center; }
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-number em { font-style: italic; color: var(--accent); }
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    padding: 6rem 3rem;
+    text-align: center;
+  }
+  .cta-band .section-title { margin-bottom: 2rem; }
+
+  @media (max-width: 768px) {
+    .hero { padding: 0 1.5rem 4rem; }
+    .work-grid { grid-template-columns: 1fr; }
+    .stats-section { padding: 3rem 1.5rem; }
+    .cta-band { padding: 4rem 1.5rem; }
+    .hero-scroll { display: none; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Marketing Strategist & Brand Consultant</p>
+  <h1 class="hero-headline">
+    Brands that<br>
+    <em>actually</em><br>
+    connect.
+  </h1>
+  <p class="hero-sub">
+    I help ambitious companies find their voice, build audiences, and turn marketing into a competitive advantage.
+  </p>
+  <div class="hero-actions">
+    <a href="/work" class="btn btn-filled">View My Work</a>
+    <a href="/contact" class="btn">Let's Talk</a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>Brand Strategy</span><span class="dot">◆</span>
+    <span>Campaign Planning</span><span class="dot">◆</span>
+    <span>Content Marketing</span><span class="dot">◆</span>
+    <span>SEO & Growth</span><span class="dot">◆</span>
+    <span>Social Media</span><span class="dot">◆</span>
+    <span>Email Marketing</span><span class="dot">◆</span>
+    <span>Brand Strategy</span><span class="dot">◆</span>
+    <span>Campaign Planning</span><span class="dot">◆</span>
+    <span>Content Marketing</span><span class="dot">◆</span>
+    <span>SEO & Growth</span><span class="dot">◆</span>
+    <span>Social Media</span><span class="dot">◆</span>
+    <span>Email Marketing</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- FEATURED WORK -->
+<section class="section">
+  <p class="section-label">Selected Work</p>
+  <h2 class="section-title">Recent <em>projects</em></h2>
+
+  <div class="work-grid">
+    <a href="/work" class="work-card">
+      <div>
+        <p class="work-card-tag">Brand Identity</p>
+        <h3 class="work-card-title">Project One Title</h3>
+        <p class="work-card-desc">A short description of the result or challenge you solved.</p>
+      </div>
+      <span class="work-card-arrow">→</span>
+    </a>
+    <a href="/work" class="work-card">
+      <div>
+        <p class="work-card-tag">Campaign Strategy</p>
+        <h3 class="work-card-title">Project Two Title</h3>
+        <p class="work-card-desc">A short description of the result or challenge you solved.</p>
+      </div>
+      <span class="work-card-arrow">→</span>
+    </a>
+    <a href="/work" class="work-card">
+      <div>
+        <p class="work-card-tag">Content & SEO</p>
+        <h3 class="work-card-title">Project Three Title</h3>
+        <p class="work-card-desc">A short description of the result or challenge you solved.</p>
+      </div>
+      <span class="work-card-arrow">→</span>
+    </a>
+    <a href="/work" class="work-card">
+      <div>
+        <p class="work-card-tag">Social Media</p>
+        <h3 class="work-card-title">Project Four Title</h3>
+        <p class="work-card-desc">A short description of the result or challenge you solved.</p>
+      </div>
+      <span class="work-card-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stat">
+    <div class="stat-number">5<em>+</em></div>
+    <div class="stat-label">Years Experience</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">40<em>+</em></div>
+    <div class="stat-label">Clients Served</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">3<em>×</em></div>
+    <div class="stat-label">Avg. ROI Delivered</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">12<em>+</em></div>
+    <div class="stat-label">Industries Covered</div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-band">
+  <h2 class="section-title">Ready to grow<br><em>your brand?</em></h2>
+  <a href="/contact" class="btn btn-filled">Start a Project</a>
+</div>
+
+{% endblock %}
