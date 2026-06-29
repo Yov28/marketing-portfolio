@@ -160,8 +160,9 @@
   <a href="/work" class="nav-logo">Georgia Thomas</a>
   <ul class="nav-links">
     <!-- <li><a href="/" class="{{ 'active' if request.endpoint == 'index' }}">Home</a></li> -->
-    <!-- <li><a href="/about" class="{{ 'active' if request.endpoint == 'about' }}">About</a></li> -->
-    <li><a href="/work" class="{{ 'active' if request.endpoint == 'work' }}">Work</a></li>
+    <li><a href="/academic" class="{{ 'active' if request.endpoint in ('academic', 'academic_study') }}">Academic</a></li>
+    <li><a href="/work" class="{{ 'active' if request.endpoint in ('work', 'case_study') }}">Work</a></li>
+    <li><a href="/sports_marketing" class="{{ 'active' if request.endpoint in ('sports_marketing', 'sports_marketing_study') }}">Sports</a></li>
     <!-- <li><a href="/services" class="{{ 'active' if request.endpoint == 'services' }}">Services</a></li> -->
     <li><a href="/contact" class="{{ 'active' if request.endpoint == 'contact' }}">Contact</a></li>
   </ul>
