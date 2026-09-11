@@ -42,6 +42,27 @@ CASE_STUDIES = [
 
 ACADEMIC_STUDIES = [
     {
+        "slug": "llm-dissertation",
+        "type": "Dissertation",
+        "title": (
+            "Towards Urban Resilience and Sustainability: Integrating Climate "
+            "Adaptation and Disaster Risk Reduction in International Law"
+        ),
+        "subtitle": "LLM dissertation — Edinburgh Law School, University of Edinburgh",
+        "description": (
+            "My LLM dissertation in Global Environment and Climate Change Law, examining how "
+            "international law could better integrate climate change adaptation and disaster risk "
+            "reduction to strengthen urban resilience. It assesses the Paris Agreement, the Sendai "
+            "Framework and the Sustainable Development Goals through case studies of the USA, "
+            "Pakistan, Italy and Mozambique, arguing that legal gaps and weak obligations undermine "
+            "national and municipal implementation, and that inclusive governance embedded in "
+            "international law could make rapidly growing cities more resilient and sustainable."
+        ),
+        "pdf_filename": "LLM Dissertation.pdf",
+        "tags": ["Climate Law", "Urban Resilience", "Disaster Risk Reduction"],
+        "stats": [],
+    },
+    {
         "slug": "sdg-11-presentation",
         "type": "Presentation",
         "title": "SDG 11: Sustainable Cities and Communities",
@@ -113,11 +134,61 @@ SPORTS_MARKETING_STUDIES = [
         "tags": ["Poster Design", "Event Promotion", "Sports"],
         "stats": [],
     },
+    {
+        "slug": "blue-hornets-sponsorship",
+        "type": "Sponsorship Design",
+        "title": "Braintree Blue Hornets Hockey Club — Sponsor Wanted",
+        "subtitle": "A sponsorship recruitment poster for the club's Men's Team 2",
+        "description": (
+            "Designed a sponsorship recruitment poster for Braintree Blue Hornets Hockey Club, "
+            "setting out the package on offer to prospective sponsors — logo placement on away "
+            "shirts across the season and post-match team photography shared to the club's social "
+            "channels. Built around the club's purple and yellow identity to keep the appeal "
+            "instantly recognisable to the local community."
+        ),
+        "pdf_filename": "Blue Hornets Sponsorship Poster.pdf",
+        "tags": ["Sponsorship", "Poster Design", "Hockey"],
+        "stats": [],
+    },
+]
+
+PERSONAL_STUDIES = [
+    {
+        "slug": "philippines-guide",
+        "type": "Travel Guide",
+        "title": "A Guide to the Philippines",
+        "subtitle": "A personal travel guide to the islands",
+        "description": (
+            "A self-initiated travel guide to the Philippines, combining practical trip planning "
+            "with collage-led design. The guide brings together destinations, culture and travel "
+            "advice into a single illustrated publication."
+        ),
+        "pdf_filename": "Philippines guide 1.pdf",
+        "tags": ["Travel", "Editorial Design", "Personal Project"],
+        "stats": [],
+    },
+    {
+        "slug": "uzumaki-campaign",
+        "type": "Campaign Concept",
+        "title": "Uzumaki Campaign Idea",
+        "subtitle": "A speculative brand campaign for an anime-inspired food brand",
+        "description": (
+            "A self-directed campaign concept built around bringing anime food to life. The work "
+            "identifies an opportunity for greater visual cohesion across Uzumaki's content and "
+            "sets out a full creative direction — typography, a colour palette drawn from the "
+            "narutomaki fish cake and Naruto's orange, a tone of voice aimed squarely at anime "
+            "fans, plus Instagram, TikTok and email concepts."
+        ),
+        "pdf_filename": "Uzumaki Campaign- Georgia Thomas.pdf",
+        "tags": ["Campaign Concept", "Brand Identity", "April 2026"],
+        "stats": [],
+    },
 ]
 
 _CASE_STUDY_MAP = {cs["slug"]: cs for cs in CASE_STUDIES}
 _ACADEMIC_STUDY_MAP = {cs["slug"]: cs for cs in ACADEMIC_STUDIES}
 _SPORTS_MARKETING_MAP = {cs["slug"]: cs for cs in SPORTS_MARKETING_STUDIES}
+_PERSONAL_MAP = {cs["slug"]: cs for cs in PERSONAL_STUDIES}
 
 
 # ── ROUTES ────────────────────────────────────────────────────────────────────
@@ -172,6 +243,22 @@ def sports_marketing_study(slug):
     return render_template(
         'case_study.html', cs=cs, pdf_exists=pdf_exists,
         back_label='Sports Marketing', back_url='/sports_marketing'
+    )
+
+@app.route('/personal')
+def personal():
+    return render_template('personal.html', personal_studies=PERSONAL_STUDIES)
+
+@app.route('/personal/<slug>')
+def personal_study(slug):
+    cs = _PERSONAL_MAP.get(slug)
+    if not cs:
+        abort(404)
+    pdf_path = os.path.join(app.static_folder, 'pdfs', cs['pdf_filename'])
+    pdf_exists = os.path.isfile(pdf_path)
+    return render_template(
+        'case_study.html', cs=cs, pdf_exists=pdf_exists,
+        back_label='Personal', back_url='/personal'
     )
 
 @app.route('/services')
